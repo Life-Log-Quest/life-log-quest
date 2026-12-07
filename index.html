@@ -540,7 +540,7 @@
       <label for="rumor-consent" style="display:flex;align-items:center;gap:10px;cursor:pointer"><input id="rumor-consent" type="checkbox" style="width:22px;height:22px;flex:none;margin:0">匿名集計への反映を許可する</label>
       <p class="quest-note">※集計対象は定型クエストの種類・気分・戦果報告・集計対象日のみです。プロフィール・体調などの入力情報や、自由入力のクエスト内容は送信されません。</p>
       <p class="quest-note">※反映を許可しなくても、「宿屋のざわめき」の閲覧は可能です。</p>
-      <p class="quest-note">※重複防止用の報告ごとの識別コードも送信します。送信済みの匿名集計は個別に取り消せません。プレビューでは各クエストの初回報告のみ反映します。</p>
+      <p class="quest-note">※重複防止用の報告ごとの識別コードも送信します。送信済みの匿名集計は個別に取り消せません。各クエストの初回報告のみ反映します。通信制限のため、接続元IPから日替わりの識別コードを生成します。<a href="https://life-log-quest-official.pages.dev/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></p>
       <p id="rumor-send-status" class="quest-note" role="status"></p>
     </section>
     <button class="calc-btn" onclick="calculateStatus()">クエスト開始（ステータス算出）</button>
@@ -3001,7 +3001,7 @@
       try{localStorage.setItem(rumorPref,rumorConsent.checked?'1':'0');}catch(e){}
       rumorStatus.textContent=rumorConsent.checked?'次の算出・戦果保存から反映します。':'以降の送信を停止しました。';
     });
-    const rumorOnline=()=>location.protocol==='https:' && /^[a-z0-9-]+\.life-log-quest\.pages\.dev$/.test(location.hostname);
+    const rumorOnline=()=>location.protocol==='https:' && (location.hostname==='life-log-quest.pages.dev'||/^[a-z0-9-]+\.life-log-quest\.pages\.dev$/.test(location.hostname));
     async function sendRumors(day,quests,results=null){
       if(!rumorConsent.checked||!rumorOnline())return;
       const gen=rumorGeneration, kind=results===null?'quest':'result';

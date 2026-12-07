@@ -49,8 +49,9 @@ async function admit(request,env,rows){
 const blocked=(reason)=>reason==='rate'?json({error:'rate'},429,{'Retry-After':'60'}):json({error:'unavailable'},503);
 export async function onRequest({request,env}){
  const url=new URL(request.url);
- // Intentionally cannot run on the production hostname.
- if(!/^[a-z0-9-]+\.life-log-quest\.pages\.dev$/.test(url.hostname)||env.LLQ_STATS_ENABLED!=='preview'||!env.DB)return json({error:'disabled'},503);
+ // Explicit hostname and environment pairing; default disabled.
+ const enabled=url.protocol==='https:' && ((url.hostname==='life-log-quest.pages.dev' && env.LLQ_STATS_ENABLED==='production') || (/^[a-z0-9-]+\.life-log-quest\.pages\.dev$/.test(url.hostname) && env.LLQ_STATS_ENABLED==='preview'));
+ if(!enabled||!env.DB)return json({error:'disabled'},503);
  try{
   if(url.search||url.pathname!=='/api/rumors')return json({error:'path'},400);
   if(request.method==='GET'){
